@@ -9,7 +9,7 @@ on:
 jobs:
   create_comment:
     if: github.event.pull_request.draft == false
-    runs-on: 'ubuntu-latest'
+    runs-on: 'puzl-ubuntu-latest'
     permissions:
       pull-requests: write
       contents: read
@@ -44,5 +44,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           COMMENT_BODY: ${{ steps.comment-body.outputs.welcome_comment_body }}
-        run:
-          gh pr comment "$PR_NUMBER" --body "$COMMENT_BODY" --repo "$GH_REPO"
+        run: gh pr comment "$PR_NUMBER" --body "$COMMENT_BODY" --repo "$GH_REPO"

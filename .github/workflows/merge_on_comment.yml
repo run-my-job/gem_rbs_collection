@@ -7,9 +7,10 @@ on:
 jobs:
   is_merge_command:
     if: ${{ github.event.issue.pull_request }}
-    runs-on: 'ubuntu-latest'
+    runs-on: 'puzl-ubuntu-latest'
     outputs:
-      is_merge_command: ${{ steps.set_is_merge_command.outputs.is_merge_command }}
+      is_merge_command: ${{ steps.set_is_merge_command.outputs.is_merge_command 
+        }}
     steps:
       - name: Set is_merge_command
         id: set_is_merge_command
@@ -23,7 +24,7 @@ jobs:
   merge:
     needs: is_merge_command
     if: ${{ needs.is_merge_command.outputs.is_merge_command == 'true' }}
-    runs-on: 'ubuntu-latest'
+    runs-on: 'puzl-ubuntu-latest'
     permissions:
       pull-requests: write
       contents: write
